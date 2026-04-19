@@ -1,0 +1,41 @@
+{
+  "name": "Numoru Inmobiliaria — WhatsApp + Qdrant + Ollama",
+  "nodes": [
+    {
+      "parameters": { "path": "wa-inbound", "httpMethod": "POST", "responseMode": "responseNode" },
+      "name": "Webhook WA",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [280, 300]
+    },
+    {
+      "parameters": {
+        "text": "={{$json.message}}",
+        "systemPrompt": "(ver prompts/intent_router.txt)",
+        "model": "litellm/claude-haiku",
+        "temperature": 0
+      },
+      "name": "Intent Router",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "rules": [
+          { "value": "search",         "output": 0 },
+          { "value": "price",          "output": 1 },
+          { "value": "schedule",       "output": 2 },
+          { "value": "contact_agent",  "output": 3 }
+        ]
+      },
+      "name": "Intent Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Webhook WA": { "main": [[{"node": "Intent Router", "type": "main", "index": 0}]] },
+    "Intent Router": { "main": [[{"node": "Intent Switch", "type": "main", "index": 0}]] }
+  },
+  "settings": {}
+}
