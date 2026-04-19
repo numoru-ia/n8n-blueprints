@@ -1,3 +1,5 @@
+> Read the full article on Numoru: https://numoru.com/en/contributions/n8n-blueprint-inmobiliaria
+
 # n8n-blueprints
 
 Importable **n8n self-hosted** workflows for Spanish-speaking SMBs.
